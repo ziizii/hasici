@@ -104,6 +104,16 @@ html {
 	}
 }
 
+html:has(.note-page) {
+	--bottom-nav-clearance: env(safe-area-inset-bottom, 0px);
+	background: var(--color-surface);
+}
+
+.note-page {
+	padding-top: env(safe-area-inset-top);
+	padding-bottom: calc(var(--bottom-nav-clearance) + var(--toast-clearance, 0px));
+}
+
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--color-ink);
 	outline-offset: 2px;

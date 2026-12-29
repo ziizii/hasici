@@ -55,6 +55,21 @@ test('share Markdown with a second member without granting access to the link ho
 	await page.getByRole('button', { name: 'Zvětšit text' }).click();
 	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
+	const article = page.getByRole('article');
+	const back = page.getByRole('link', { name: 'Všechny poznámky' });
+	await expect(page.getByRole('navigation')).toHaveCount(0);
+	expect(await article.evaluate((el) => {
+		const rect = el.getBoundingClientRect();
+		return rect.left === 0 && rect.right === innerWidth;
+	})).toBe(true);
+	expect(await back.evaluate((el) => el.getBoundingClientRect().top))
+		.toBeGreaterThanOrEqual(await article.evaluate((el) => el.getBoundingClientRect().bottom));
+	await back.click();
+	await expect(page).toHaveURL(/\/pozn$/);
+	await expect(nav(page, 'Jednotka')).toBeVisible();
+	await page.getByRole('link', { name: /Příští školení/ }).click();
+	await expect(article.locator('li strong')).toHaveText('Přilba');
+
 	const guest = await newDevice();
 	const requests: string[] = [];
 	guest.context().on('request', (r) => requests.push(new URL(r.url()).pathname));
@@ -91,11 +106,14 @@ test('share Markdown with a second member without granting access to the link ho
 	await expect(page.getByText('Zatím tu nejsou žádné poznámky.')).toBeVisible();
 	await guest.reload();
 	await expect(guest.getByRole('alert')).toContainText('Poznámka neexistuje.');
+	await guest.getByRole('link', { name: 'Všechny poznámky' }).click();
+	await expect(nav(guest, 'Jednotka')).toBeVisible();
 });
 
 test('the list also requires membership and invalid IDs show a safe error', async ({ page }) => {
 	await page.goto('/pozn');
 	await expect(page.getByRole('heading', { name: 'Přístup k jednotce' })).toBeVisible();
-	await join(page, '/pozn/neplatne');
+	await join(page, '/pozn');
+	await page.goto('/pozn/neplatne');
 	await expect(page.getByRole('alert')).toHaveText('Poznámka neexistuje.');
 });

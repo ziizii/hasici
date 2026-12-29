@@ -162,6 +162,10 @@
 	{@render loading('Načítám členy jednotky…')}
 {:else if needsPick}
 	<MemberPicker />
+{:else if page.route.id === '/pozn/[id]'}
+	<main id="main-content" tabindex="-1" class="note-page min-h-dvh bg-surface">
+		{@render children()}
+	</main>
 {:else}
 	<div class="flex min-h-dvh flex-col" style="--header-h: {headerH}px">
 		<a href="#main-content" class="fixed top-2 left-2 z-50 rounded-lg bg-ink px-4 py-3 text-white sr-only focus:not-sr-only"
