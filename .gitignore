@@ -40,3 +40,4 @@ vite.config.ts.timestamp-*
 
 # Optional unit-specific letterhead, supplied locally at build time
 /static/note-theme/
+/.note-theme-source/

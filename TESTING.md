@@ -171,6 +171,10 @@ Every user story we know of, and the Playwright spec that walks through it. ✅ 
 | Reject outsiders, revoked devices, malformed writes, visibility and attachment fields | ✅ | [Rules tests](scripts/test-rules.mjs) |
 | Markdown escapes raw HTML, rejects active links and loads no images | ✅ | [Unit tests](tests/unit/markdown.test.ts) |
 
+The [theme staging tests](tests/unit/note-theme.test.ts) exercise the production
+file allowlist and reject missing, empty or symlinked headers using local fixtures.
+They require no GitHub credentials.
+
 ### Tasks
 
 | User story | | Spec |

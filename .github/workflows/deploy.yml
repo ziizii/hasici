@@ -34,6 +34,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Only production receives the private theme. Never put the checkout in static/.
+      - name: Check theme configuration
+        if: vars.NOTE_THEME_REPOSITORY != ''
+        env:
+          THEME_KEY: ${{ secrets.NOTE_THEME_DEPLOY_KEY }}
+        run: |
+          if [[ -z "$THEME_KEY" ]]; then
+            echo "::error::NOTE_THEME_REPOSITORY requires a read-only NOTE_THEME_DEPLOY_KEY"
+            exit 1
+          fi
+      - name: Fetch note theme
+        if: vars.NOTE_THEME_REPOSITORY != ''
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ vars.NOTE_THEME_REPOSITORY }}
+          ref: main
+          ssh-key: ${{ secrets.NOTE_THEME_DEPLOY_KEY }}
+          persist-credentials: false
+          path: .note-theme-source
+          sparse-checkout: static/note-theme
+      - name: Stage note header
+        if: vars.NOTE_THEME_REPOSITORY != ''
+        run: bash scripts/stage-note-theme.sh .note-theme-source
       - run: npm run build
       - uses: google-github-actions/auth@v2
         with:
