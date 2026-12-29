@@ -37,3 +37,6 @@ vite.config.ts.timestamp-*
 
 # Code coverage
 /coverage/
+
+# Optional unit-specific letterhead, supplied locally at build time
+/static/note-theme/

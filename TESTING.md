@@ -32,7 +32,7 @@ npm run coverage:check
 
 These commands generate separate HTML, LCOV and JSON reports in `coverage/unit` and `coverage/e2e`, then check the [minimum line and branch coverage](scripts/check-coverage.mjs). To measure one suite, use `npm run test:unit -- --coverage` or `npm run test:coverage:e2e`.
 
-- **Unit coverage** includes the calendar, recurrence, task (with the rotation counts) and color modules in the [Vitest config](vitest.config.ts).
+- **Unit coverage** includes the calendar, recurrence, task (with the rotation counts) color, Markdown and note ID modules in the [Vitest config](vitest.config.ts).
 - **End-to-end coverage** maps executed Chromium page scripts back to TypeScript and Svelte sources. It includes the extra browser sessions used in multi-device tests. The Firestore rules, service worker and native device features have separate behavioral checks outside these percentages.
 
 The [Test workflow](.github/workflows/test.yml) runs on pull requests, pushes to `main` and manual dispatch. It uploads the two reports in the `code-coverage` artifact and evaluates them in the `coverage` job. The job summary shows each suite's percentages and thresholds. The workflow also uploads the Playwright report and traces on test failure when available.
@@ -42,6 +42,7 @@ The [Test workflow](.github/workflows/test.yml) runs on pull requests, pushes to
 Every user story we know of, and the Playwright spec that walks through it. ✅ = covered end to end, ❌ = not covered (the reason is given). When you add or change a feature, add its stories here.
 
 [Access]: tests/e2e/access.spec.ts
+[Notes]: tests/e2e/notes.spec.ts
 [Plan]: tests/e2e/plan.spec.ts
 [Availability]: tests/e2e/availability.spec.ts
 [Activities]: tests/e2e/activities.spec.ts
@@ -159,6 +160,16 @@ Every user story we know of, and the Playwright spec that walks through it. ✅ 
 | Saved places: suggestions ignoring case and accents, keyboard, Escape, default (set and cleared), remove, places used before | ✅ | [Unit] |
 | Upcoming absences and activities, show all / show less, past activities (also more than ten) | ✅ | [Unit], [Availability] |
 | Upcoming absences describe repeats and exceptions ("kromě …") and merge overlapping notes | ✅ | [Availability] |
+
+### Unit notes
+
+| User story | | Spec |
+| --- | --- | --- |
+| Create with visual formatting, preview, verify Markdown in Firestore, share just the URL, copy it with a manual fallback and enlarge text on a phone | ✅ | [Notes] |
+| A guest must unlock the unit before opening a note or the list. A second member can edit, stale edits fail and deletion invalidates the link | ✅ | [Notes] |
+| Planning downloads neither tool, reading downloads only the renderer, editing loads the editor | ✅ | [Notes] |
+| Reject outsiders, revoked devices, malformed writes, visibility and attachment fields | ✅ | [Rules tests](scripts/test-rules.mjs) |
+| Markdown escapes raw HTML, rejects active links and loads no images | ✅ | [Unit tests](tests/unit/markdown.test.ts) |
 
 ### Tasks
 

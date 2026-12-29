@@ -229,6 +229,28 @@ await expect('a batch of 40 writes (rules look up the session and access docs on
 	await b.commit();
 });
 
+// Mere possession of a note ID is never authorization.
+const noteId = 'c'.repeat(40);
+const note = { title: 'Školení', body: '## Připravit', updatedAt: serverTimestamp() };
+const noteRef = doc(db, 'notes', noteId);
+const guestNote = doc(outsider.db, 'notes', noteId);
+await expect('unit creates a note', true, () => setDoc(noteRef, note));
+await expect('member lists notes', true, () => getDocs(collection(byPassword.db, 'notes')));
+await expect('member edits a note', true, () => updateDoc(doc(byPassword.db, 'notes', noteId), {
+	body: 'Nové znění', updatedAt: serverTimestamp()
+}));
+await expect('outsider reads a known note ID', false, () => getDoc(guestNote));
+await expect('outsider lists notes', false, () => getDocs(collection(outsider.db, 'notes')));
+await expect('outsider creates a note', false, () => setDoc(doc(outsider.db, 'notes', 'a'.repeat(40)), note));
+await expect('outsider edits a note', false, () => setDoc(guestNote, note));
+await expect('outsider deletes a note', false, () => deleteDoc(guestNote));
+await expect('note with public flag', false, () => setDoc(noteRef, { ...note, visibility: 'unlisted' }));
+await expect('note with attachments', false, () => setDoc(noteRef, { ...note, attachments: [] }));
+await expect('note with malformed ID', false, () => setDoc(doc(db, 'notes', 'bad'), note));
+await expect('empty note', false, () => setDoc(noteRef, { ...note, body: '' }));
+await expect('oversize note', false, () => setDoc(noteRef, { ...note, body: 'x'.repeat(50001) }));
+await expect('stale note timestamp', false, () => updateDoc(noteRef, { body: 'Edited' }));
+
 // Unit settings.
 await expect('rename the unit', true, () => updateDoc(doc(db, 'config', 'public'), { name: 'SDH Lhota' }));
 await expect('save default places', true, () => setDoc(doc(db, 'config', 'places'), { list: ['Zbrojnice', 'Hřiště'] }));
@@ -256,6 +278,8 @@ await expect('log out the others', true, async () => {
 	await b.commit();
 });
 await expect('the one who logged out the others keeps access', true, () => getDocs(collection(db, 'members')));
+await expect('a revoked device reads a note', false, () => getDoc(doc(byPassword.db, 'notes', noteId)));
+await expect('a member deletes a note', true, () => deleteDoc(noteRef));
 await expect('a logged-out device reads members', false, () => getDocs(collection(byPassword.db, 'members')));
 await expect('a logged-out device writes', false, () => updateDoc(doc(byPassword.db, 'config', 'public'), { name: 'X' }));
 await expect('a logged-out device re-keys its session without an attempt', false, () => setSession(byPassword, hash('nove-heslo')));
