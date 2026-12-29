@@ -42,9 +42,9 @@
 
 <form data-pending-draft={dirty ? '' : undefined} class="flex flex-col gap-4" onsubmit={submit}>
 	<h1 class="text-2xl font-bold">{original ? 'Upravit poznámku' : 'Nová poznámka'}</h1>
-	<label class="grid gap-1 font-bold">
+	<label class="grid min-w-0 grid-cols-1 gap-1 font-bold">
 		Název
-		<input class="min-h-12 rounded-xl border border-field bg-surface px-3 font-normal" required maxlength="120" disabled={busy} bind:value={title} />
+		<input class="min-h-12 w-full min-w-0 rounded-xl border border-field bg-surface px-3 font-normal" required maxlength="120" disabled={busy} bind:value={title} />
 	</label>
 	<div class="flex flex-wrap items-center justify-between gap-2">
 		<span class="font-bold">Text poznámky</span>

@@ -17,7 +17,11 @@ test('share Markdown with a second member without granting access to the link ho
 	await nav(page, 'Jednotka').click();
 	await page.getByRole('link', { name: 'Poznámky', exact: true }).click();
 	await page.getByRole('button', { name: 'Nová poznámka' }).click();
-	await page.getByLabel('Název', { exact: true }).fill('Příští školení');
+	await page.setViewportSize({ width: 360, height: 800 });
+	await page.evaluate(() => { document.documentElement.style.fontSize = '22px'; });
+	const title = page.getByLabel('Název', { exact: true });
+	await title.fill('Příští školení');
+	expect(await title.evaluate((input) => input.getBoundingClientRect().right <= innerWidth)).toBe(true);
 	const text = page.getByRole('textbox', { name: 'Text poznámky' });
 	await text.click();
 	expect(tools).toContain('/note-tools/editor.js');
