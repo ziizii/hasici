@@ -430,9 +430,30 @@ Seznam funkcí, pokrytí testy a návod ke spuštění najdete v [TESTING.md](TE
 - Automatické nasazení z GitHubu (náhled pro každý pull request, ostrá verze po
   sloučení do `main`) se zapne jednorázově příkazem `make setup-ci` (potřebuje
   `gcloud` a `gh`). Bez toho se workflowy v kopiích repozitáře přeskakují.
-- Volitelný znak nad poznámkami se načte ze souboru `static/note-theme/index.html`,
-  pokud je přítomný při sestavení. Git tuto složku ignoruje. Při nasazení se její
-  obsah zveřejní jako statické soubory, proto do ní nepatří poznámky ani tajné údaje.
+### Vlastní znak nad poznámkami (nepovinné)
+
+Pro místní instalaci vložte samostatnou stránku se znakem do
+`static/note-theme/index.html`. Tuto složku Git vynechává. Samotný znak bude
+po nasazení veřejně dostupný, takže do něj nepatří údaje o členech ani zápisy.
+
+Pokud používáte automatické nasazení z GitHubu, přihlaste se pomocí `gh auth login`
+a v kořeni projektu se souborem znaku jednou spusťte:
+
+```sh
+bash scripts/setup-note-theme.sh
+```
+
+Skript založí soukromý repozitář s příponou `-theme` u stejného vlastníka.
+Nahraje do něj pouze znak a případnou licenci `meshoptimizer-license.md`.
+V hlavním repozitáři nastaví přístup ke čtení (`NOTE_THEME_DEPLOY_KEY`) a název
+repozitáře (`NOTE_THEME_REPOSITORY`). Na GitHubu potřebujete právo vytvářet
+repozitáře a spravovat nastavení aplikace.
+
+Od příštího ostrého nasazení se znak načte z větve `main` v soukromém repozitáři.
+Po změně znaku můžete v hlavním repozitáři spustit **Actions → Deploy → Run workflow**
+pro větev `main`. Náhledy změn zůstávají bez znaku. Pokud se znak nepodaří
+stáhnout, nasazení se zastaví a původní web zůstane beze změny. Pro vypnutí
+vlastního znaku odstraňte proměnnou `NOTE_THEME_REPOSITORY` a nasaďte web znovu.
 
 ## Licence
 

@@ -165,8 +165,11 @@ builds the reader (markdown-it, with HTML and images disabled) and editor
 (Tiptap, with Markdown serialization) separately under `/note-tools/`.
 `noteTools.ts` loads each on demand. Dev uses the corresponding TS entries.
 An optional local `static/note-theme/index.html` runs in a sandboxed frame.
-Keep it outside version control and provide it separately for each branded
-build. Like other static assets it can be fetched directly from Hosting.
+Keep it out of the application repository. The production Deploy workflow
+uses an optional read-only SSH deploy key and `NOTE_THEME_REPOSITORY` to
+check out the private theme's main branch before building. Only the two
+allowlisted files enter `static/`. See `scripts/setup-note-theme.sh`.
+Leave preview and test jobs without the theme. Like other static assets it can be fetched directly from Hosting.
 
 ## Code map
 
