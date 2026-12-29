@@ -114,6 +114,17 @@ html:has(.note-page) {
 	padding-bottom: calc(var(--bottom-nav-clearance) + var(--toast-clearance, 0px));
 }
 
+@media screen and (min-width: 52rem) {
+	html:has(.note-sheet),
+	.note-page:has(.note-sheet) {
+		background: var(--color-ground);
+	}
+
+	.note-page:has(.note-sheet) {
+		padding: 2rem 1rem calc(2rem + var(--bottom-nav-clearance) + var(--toast-clearance, 0px));
+	}
+}
+
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--color-ink);
 	outline-offset: 2px;

@@ -166,7 +166,7 @@ Every user story we know of, and the Playwright spec that walks through it. ✅ 
 | User story | | Spec |
 | --- | --- | --- |
 | Create with visual formatting, preview, verify Markdown in Firestore, share just the URL, copy it with a manual fallback and enlarge text on a phone | ✅ | [Notes] |
-| The note fills the viewport without app navigation. The link below the note returns to the list and restores navigation, including after a missing note | ✅ | [Notes] |
+| The note fills a phone screen and stays centered at paper width on large screens, without app navigation. The link below the note returns to the list and restores navigation, including after a missing note | ✅ | [Notes] |
 | A guest must unlock the unit before opening a note or the list. A second member can edit, stale edits fail and deletion invalidates the link | ✅ | [Notes] |
 | Planning downloads neither tool, reading downloads only the renderer, editing loads the editor | ✅ | [Notes] |
 | Reject outsiders, revoked devices, malformed writes, visibility and attachment fields | ✅ | [Rules tests](scripts/test-rules.mjs) |

@@ -80,6 +80,16 @@ test('share Markdown with a second member without granting access to the link ho
 	await guest.getByRole('button', { name: 'Vstoupit' }).click();
 	await guest.getByRole('button', { name: new RegExp(otherMember) }).click();
 	await expect(guest.locator('article li strong')).toHaveText('Přilba');
+	await guest.setViewportSize({ width: 1440, height: 1000 });
+	const sheet = await guest.getByRole('article').evaluate((el) => {
+		const rect = el.getBoundingClientRect();
+		return {
+			widthRem: rect.width / parseFloat(getComputedStyle(document.documentElement).fontSize),
+			centerOffset: Math.abs(rect.left + rect.right - document.documentElement.clientWidth)
+		};
+	});
+	expect(sheet.widthRem).toBeCloseTo(49.5);
+	expect(sheet.centerOffset).toBeLessThan(1);
 	expect(requests).toContain('/note-tools/reader.js');
 	expect(requests).not.toContain('/note-tools/editor.js');
 	await guest.evaluate(() => {

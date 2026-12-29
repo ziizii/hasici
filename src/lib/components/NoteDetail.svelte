@@ -57,7 +57,7 @@
 	}
 </script>
 
-<div class="py-6">
+<div class="py-6" class:note-sheet={!editing}>
 	{#if editing && note}
 		<div class="mx-auto max-w-3xl px-4">
 			<NoteEditor original={note} cancel={() => editing = false} saved={() => { editing = false; void load(); }} />
@@ -102,6 +102,17 @@
 		--inset: clamp(1rem, 3vw, 2rem);
 		padding-left: max(var(--inset), env(safe-area-inset-left));
 		padding-right: max(var(--inset), env(safe-area-inset-right));
+	}
+	@media screen and (min-width: 52rem) {
+		.note-sheet {
+			width: min(100%, 49.5rem);
+			min-height: min(70rem, 100dvh - 4rem);
+			margin-inline: auto;
+			padding-block: 3rem;
+			background: var(--color-surface);
+			box-shadow: 0 0 0 1px var(--color-line), 0 0.5rem 1.5rem rgb(0 0 0 / 6%);
+		}
+		.gutter { --inset: 4rem; }
 	}
 	article button { min-width: 2.75rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--color-line); border-radius: .65rem; font-weight: 650; }
 	article button:disabled { opacity: .5; }
