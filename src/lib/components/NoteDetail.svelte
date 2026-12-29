@@ -6,6 +6,7 @@
 	import { saveNote, type Note } from '#lib/notes.js';
 	import { validNoteId } from '#lib/noteId.js';
 	import { toasts } from '#lib/toast.svelte.js';
+	import Icon from './Icon.svelte';
 	import NoteBody from './NoteBody.svelte';
 	import NoteEditor from './NoteEditor.svelte';
 
@@ -56,16 +57,17 @@
 	}
 </script>
 
-<div class="mx-auto max-w-3xl px-4 py-6">
+<div class="py-6">
 	{#if editing && note}
-		<NoteEditor original={note} cancel={() => editing = false} saved={() => { editing = false; void load(); }} />
+		<div class="mx-auto max-w-3xl px-4">
+			<NoteEditor original={note} cancel={() => editing = false} saved={() => { editing = false; void load(); }} />
+		</div>
 	{:else}
-		<a class="inline-flex min-h-11 items-center font-semibold text-accent" href="/pozn">Všechny poznámky</a>
 		{#if problem}
-			<p role="alert">{problem}</p>
-			<button class="min-h-12 font-bold text-accent" onclick={load}>Zkusit znovu</button>
+			<p class="gutter" role="alert">{problem}</p>
+			<button class="gutter min-h-12 font-bold text-accent" onclick={load}>Zkusit znovu</button>
 		{:else if note}
-			<article class="rounded-2xl border border-line bg-surface p-5 sm:p-9">
+			<article class="gutter">
 				{#if hasTheme}
 					<iframe src="/note-theme/index.html" title="Znak jednotky" sandbox="allow-scripts" referrerpolicy="no-referrer"
 						class="mx-auto mb-5 h-40 w-32 max-w-full border-0"></iframe>
@@ -87,12 +89,20 @@
 				{#if manualLink}<input class="mt-3 min-h-12 w-full rounded-lg border border-field p-2" aria-label="Odkaz na poznámku" readonly value={manualLink} onclick={(e) => e.currentTarget.select()} />{/if}
 			</article>
 		{:else}
-			<p role="status">Načítám poznámku…</p>
+			<p class="gutter" role="status">Načítám poznámku…</p>
 		{/if}
+		<a class="gutter mt-5 inline-flex min-h-12 items-center gap-1 font-semibold text-accent hover:underline" href="/pozn">
+			<Icon name="chevronLeft" size={20} /> Všechny poznámky
+		</a>
 	{/if}
 </div>
 
 <style>
+	.gutter {
+		--inset: clamp(1rem, 3vw, 2rem);
+		padding-left: max(var(--inset), env(safe-area-inset-left));
+		padding-right: max(var(--inset), env(safe-area-inset-right));
+	}
 	article button { min-width: 2.75rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--color-line); border-radius: .65rem; font-weight: 650; }
 	article button:disabled { opacity: .5; }
 	article button:hover { background: var(--color-ground); }

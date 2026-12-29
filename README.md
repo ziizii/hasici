@@ -121,6 +121,8 @@ nad textem umí zvýraznit slova, vytvořit nadpis, seznam, citaci nebo odkaz.
 Přes **Náhled** uvidíte, jak bude zápis vypadat. K úpravám se vrátíte přes
 **Zpět k psaní**. Nakonec klepněte na **Uložit poznámku**.
 
+- Poznámka se otevře přes celou šířku obrazovky. Zpět na seznam se dostanete
+  přes **Všechny poznámky** pod textem a tlačítky.
 - Tlačítky **A−**, **A** a **A+** si při čtení písmo zmenšíte, vrátíte na původní
   velikost nebo zvětšíte.
 - Přes **Sdílet** (na podporovaných telefonech) nebo **Kopírovat odkaz** pošlete
