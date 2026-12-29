@@ -18,7 +18,7 @@ self.addEventListener('install', (event) => {
 			const cache = await caches.open(CACHE);
 			// 'reload' skips the browser's HTTP cache so the shell matches this version.
 			await cache.add(new Request(SHELL, { cache: 'reload' }));
-			await cache.addAll([...immutable, ...assets].map((f) => '/' + f.path));
+			await cache.addAll([...immutable, ...assets.filter((f) => !f.path.startsWith('note-theme/'))].map((f) => '/' + f.path));
 			await self.skipWaiting();
 		})()
 	);
@@ -37,6 +37,7 @@ self.addEventListener('fetch', (event) => {
 	const { request } = event;
 	const url = new URL(request.url);
 	if (!enabled || request.method !== 'GET' || url.origin !== self.location.origin) return;
+	if (url.pathname.startsWith('/note-theme/')) return;
 	if (url.pathname === '/_app/version.json' || url.pathname === '/service-worker.js') return;
 
 	event.respondWith(

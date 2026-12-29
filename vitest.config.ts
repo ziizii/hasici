@@ -7,7 +7,7 @@ export default mergeConfig(appConfig, defineConfig({
 		env: { TZ: 'Europe/Prague' },
 		coverage: {
 			provider: 'v8',
-			include: ['src/lib/{colors,dates,repeat,todo}.ts'],
+			include: ['src/lib/{colors,dates,repeat,todo,markdown,noteId}.ts'],
 			reporter: ['text', 'html', 'json-summary', 'lcovonly'],
 			reportsDirectory: 'coverage/unit'
 		}

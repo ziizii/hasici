@@ -115,9 +115,24 @@ nadcházejících nepřítomností a akcí, proběhlé akce (kdo přišel, podle
 nepřítomností; opravit se to dá klepnutím na člena u akce) a seznam míst, kde se akce
 konají, s výchozím místem pro nové akce.
 
+**Poznámky.** V části **Jednotka** klepněte na **Poznámky** a potom na **Nová poznámka**.
+Vyplňte **Název** a do pole **Text poznámky** napište třeba zápis ze školení. Tlačítka
+nad textem umí zvýraznit slova, vytvořit nadpis, seznam, citaci nebo odkaz.
+Přes **Náhled** uvidíte, jak bude zápis vypadat. K úpravám se vrátíte přes
+**Zpět k psaní**. Nakonec klepněte na **Uložit poznámku**.
+
+- Tlačítky **A−**, **A** a **A+** si při čtení písmo zmenšíte, vrátíte na původní
+  velikost nebo zvětšíte.
+- Přes **Sdílet** (na podporovaných telefonech) nebo **Kopírovat odkaz** pošlete
+  odkaz třeba do WhatsAppu. Kdo k jednotce ještě nemá přístup, musí zadat heslo.
+  Odkaz na poznámku sám o sobě nikoho k jednotce nepřihlásí.
+- Kdokoli s přístupem k jednotce může přes **Upravit** zápis změnit nebo ho přes
+  **Smazat** po potvrzení odstranit všem. Po úpravě platí stejný odkaz.
+- Poznámky vyžadují připojení k internetu. Přílohy se do nich nevkládají.
+
 Dále:
 
-- Všechno se ukládá hned a ostatní to vidí během vteřiny.
+- Změny v plánu se ukládají hned a ostatní je vidí během vteřiny.
 - Funguje i se špatným signálem; naposledy načtený plán se ukáže i bez připojení.
 - Velké písmo: aplikace se přizpůsobí, i když má telefon nastavené zvětšené písmo.
 - Správcem je každý člen. Není tu žádný „admin“, kterému by se muselo volat.
@@ -415,6 +430,9 @@ Seznam funkcí, pokrytí testy a návod ke spuštění najdete v [TESTING.md](TE
 - Automatické nasazení z GitHubu (náhled pro každý pull request, ostrá verze po
   sloučení do `main`) se zapne jednorázově příkazem `make setup-ci` (potřebuje
   `gcloud` a `gh`). Bez toho se workflowy v kopiích repozitáře přeskakují.
+- Volitelný znak nad poznámkami se načte ze souboru `static/note-theme/index.html`,
+  pokud je přítomný při sestavení. Git tuto složku ignoruje. Při nasazení se její
+  obsah zveřejní jako statické soubory, proto do ní nepatří poznámky ani tajné údaje.
 
 ## Licence
 

@@ -151,6 +151,23 @@ direction; older rows are superseded.
   On iOS a home-screen app has its own storage, so it asks for the password
   once (the share link opens in Safari, not in the installed app).
 
+## Unit notes
+
+`/pozn` lists the unit's notes by last edit. `/pozn/<40 random hex characters>`
+is stable across edits. A link contains no unit key. The same Firestore
+`hasSession()` check protects list, get, create, update and delete. Each
+`notes/{id}` stores title, Markdown body and a server timestamp. The reader
+always requests the server version. Transactions check the base revision
+before editing or deleting. No notes are subscribed to by the planner.
+
+The single offline bundle includes the Svelte controls. The static adapter
+builds the reader (markdown-it, with HTML and images disabled) and editor
+(Tiptap, with Markdown serialization) separately under `/note-tools/`.
+`noteTools.ts` loads each on demand. Dev uses the corresponding TS entries.
+An optional local `static/note-theme/index.html` runs in a sandboxed frame.
+Keep it outside version control and provide it separately for each branded
+build. Like other static assets it can be fetched directly from Hosting.
+
 ## Code map
 
 ```

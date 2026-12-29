@@ -85,7 +85,8 @@
 			return;
 		}
 		const go = () => {
-			if (document.activeElement?.matches('input, textarea, select')) return;
+			if (document.querySelector('[data-pending-draft]')) return;
+			if (document.activeElement?.matches('input, textarea, select, [contenteditable="true"]')) return;
 			// At most one automatic reload a minute, in case an old page is briefly served.
 			try {
 				const last = Number(sessionStorage.getItem('hasici.reloadedAt'));
@@ -118,6 +119,7 @@
 
 	function isActive(href: string) {
 		const p = page.url.pathname;
+		if (p === '/pozn' || p.startsWith('/pozn/')) return href === '/jednotka';
 		return href === '/' ? p === '/' || p.startsWith('/akce') : p.startsWith(href);
 	}
 </script>

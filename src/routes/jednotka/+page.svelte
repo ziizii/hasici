@@ -258,6 +258,11 @@
 		/>
 	</label>
 
+	<a href="/pozn" class="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-4 font-bold text-accent">
+		Poznámky
+		<Icon name="chevronRight" size={20} />
+	</a>
+
 	<!-- Who's away -->
 	<section class="flex flex-col rounded-2xl border border-line bg-surface p-4">
 		<h2 class="mb-2 text-[1.0625rem] font-bold">Nedostupní ({unavailable.length})</h2>
