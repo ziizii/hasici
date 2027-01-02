@@ -1,4 +1,4 @@
-import { acceptDialog, expect, join, nav, otherMember, password, test } from './fixtures';
+import { acceptDialog, expect, join, nav, otherMember, password, seedNote, test } from './fixtures';
 
 test('share Markdown with a second member without granting access to the link holder', async ({ page, newDevice }) => {
 	test.setTimeout(60_000);
@@ -34,15 +34,20 @@ test('share Markdown with a second member without granting access to the link ho
 	await page.getByRole('button', { name: 'Náhled' }).click();
 	await expect(page.getByRole('heading', { name: 'Příprava' })).toBeVisible();
 	await page.getByRole('button', { name: 'Uložit poznámku' }).click();
-	await expect(page).toHaveURL(/\/pozn\/[0-9a-f]{40}$/);
+	await expect(page).toHaveURL(/\/pozn\/[0-9a-f]{6}$/);
 	const url = page.url();
 	await expect(page.locator('article li strong')).toHaveText('Přilba');
-	const id = url.split('/').pop();
+	const prefix = url.split('/').pop()!;
 	const stored = await page.request.get(
-		'http://127.0.0.1:8080/v1/projects/demo-hasici/databases/(default)/documents/notes/' + id,
+		'http://127.0.0.1:8080/v1/projects/demo-hasici/databases/(default)/documents/notes',
 		{ headers: { Authorization: 'Bearer owner' } }
 	);
-	const { fields } = await stored.json();
+	const { documents } = await stored.json();
+	expect(documents).toHaveLength(1);
+	const { fields, name } = documents[0];
+	const id = name.split('/').pop();
+	expect(id).toMatch(/^[0-9a-f]{40}$/);
+	expect(id.startsWith(prefix)).toBe(true);
 	expect(Object.keys(fields).sort()).toEqual(['body', 'title', 'updatedAt']);
 	expect(fields.body.stringValue).toContain('## Příprava');
 	expect(fields.body.stringValue).toContain('**Přilba**');
@@ -125,5 +130,47 @@ test('the list also requires membership and invalid IDs show a safe error', asyn
 	await expect(page.getByRole('heading', { name: 'Přístup k jednotce' })).toBeVisible();
 	await join(page, '/pozn');
 	await page.goto('/pozn/neplatne');
+	await expect(page.getByRole('alert')).toHaveText('Poznámka neexistuje.');
+});
+
+test('legacy links and arbitrary unique prefixes share a six-character URL', async ({ page }) => {
+	const id = 'a0b1c2'.padEnd(40, 'f');
+	await seedNote(id, 'Původní zápis');
+	await join(page, '/pozn');
+	await expect(page.getByRole('link', { name: /Původní zápis/ })).toHaveAttribute('href', '/pozn/a0b1c2');
+	await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+	for (const suffix of [id, 'a', 'A0B1', id.slice(0, 39)]) {
+		await page.goto('/pozn/' + suffix);
+		await expect(page.getByRole('heading', { name: 'Původní zápis' })).toBeVisible();
+		await page.getByRole('button', { name: 'Kopírovat odkaz' }).click();
+		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(new URL('/pozn/a0b1c2', page.url()).href);
+	}
+	await page.goto('/pozn/a0b1c2e');
+	await expect(page.getByRole('alert')).toHaveText('Poznámka neexistuje.');
+});
+
+test('colliding note prefixes extend only as far as necessary and never pick a first match', async ({ page }) => {
+	const first = 'abcdef10'.padEnd(40, '0');
+	await seedNote(first, 'První zápis');
+	await seedNote('abcdef11'.padEnd(40, '0'), 'Druhý zápis');
+	await seedNote('abcdef2'.padEnd(40, '0'), 'Třetí zápis');
+	await join(page, '/pozn');
+	await expect(page.getByRole('link', { name: /První zápis/ })).toHaveAttribute('href', '/pozn/abcdef10');
+	await expect(page.getByRole('link', { name: /Třetí zápis/ })).toHaveAttribute('href', '/pozn/abcdef2');
+	for (const prefix of ['abcdef', 'abcdef1']) {
+		await page.goto('/pozn/' + prefix);
+		await expect(page.getByRole('alert')).toContainText('více poznámkám');
+		await expect(page.getByRole('article')).toHaveCount(0);
+	}
+	await page.goto('/pozn/' + first);
+	await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.getByRole('button', { name: 'Kopírovat odkaz' }).click();
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(new URL('/pozn/abcdef10', page.url()).href);
+	await page.goto('/pozn/abcdef11');
+	await expect(page.getByRole('heading', { name: 'Druhý zápis' })).toBeVisible();
+	acceptDialog(page);
+	await page.getByRole('button', { name: 'Smazat', exact: true }).click();
+	await expect(page.getByRole('link', { name: /První zápis/ })).toHaveAttribute('href', '/pozn/abcdef1');
+	await page.goto('/pozn/abcdef11');
 	await expect(page.getByRole('alert')).toHaveText('Poznámka neexistuje.');
 });

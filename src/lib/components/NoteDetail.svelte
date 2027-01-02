@@ -1,33 +1,32 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { doc, getDocFromServer } from 'firebase/firestore';
-	import { db } from '#lib/firebase.js';
-	import { saveNote, type Note } from '#lib/notes.js';
-	import { validNoteId } from '#lib/noteId.js';
+	import { resolveNote, saveNote, type LinkedNote } from '#lib/notes.js';
 	import { toasts } from '#lib/toast.svelte.js';
 	import Icon from './Icon.svelte';
 	import NoteBody from './NoteBody.svelte';
 	import NoteEditor from './NoteEditor.svelte';
 
 	let { id }: { id: string } = $props();
-	let note = $state.raw<Note>();
+	let note = $state.raw<LinkedNote>();
 	let editing = $state(false);
 	let busy = $state(false);
 	let problem = $state('');
 	let manualLink = $state('');
 	let size = $state(100);
-	const url = $derived(location.origin + '/pozn/' + id);
+	const url = $derived(location.origin + '/pozn/' + note?.shortId);
 	const hasTheme = import.meta.env.VITE_NOTE_THEME === '1';
 
 	async function load() {
+		const target = note?.id ?? id;
 		problem = '';
+		manualLink = '';
 		note = undefined;
-		if (!validNoteId(id)) { problem = 'Poznámka neexistuje.'; return; }
 		try {
-			const snap = await getDocFromServer(doc(db, 'notes', id));
-			if (!snap.exists()) problem = 'Poznámka neexistuje.';
-			else note = { ...snap.data(), id } as Note;
+			const result = await resolveNote(target);
+			if (result === 'ambiguous') problem = 'Odkaz odpovídá více poznámkám. Použijte delší část odkazu nebo vyberte poznámku ze seznamu.';
+			else if (!result) problem = 'Poznámka neexistuje.';
+			else note = result;
 		} catch {
 			problem = 'Poznámku se nepodařilo načíst. Zkontrolujte připojení a přístup k jednotce.';
 		}
