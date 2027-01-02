@@ -39,6 +39,10 @@ async function seed(path: string, fields: Record<string, Value>) {
 	await emulator(`/v1/${database}/documents/${path}`, 'PATCH', { fields: encodeFields(fields) });
 }
 
+export async function seedNote(id: string, title: string) {
+	await seed(`notes/${id}`, { title, body: 'Text poznámky', updatedAt: new Date('2026-10-01') });
+}
+
 export async function seedMember(id: string, name: string, color: string) {
 	await seed(`members/${id}`, { name, color, archived: false, createdAt: new Date('2026-10-01') });
 }

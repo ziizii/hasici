@@ -22,7 +22,7 @@
 		{:then items}
 			<ul class="divide-y divide-line rounded-2xl bg-surface">
 				{#each items as item (item.id)}
-					<li><a class="flex min-h-12 flex-wrap items-baseline justify-between gap-2 p-4 hover:underline" href={'/pozn/' + item.id}>
+					<li><a class="flex min-h-12 flex-wrap items-baseline justify-between gap-2 p-4 hover:underline" href={'/pozn/' + item.shortId}>
 						<span class="font-bold wrap-anywhere">{item.title}</span>
 						<span class="text-sm text-muted">{item.updatedAt.toDate().toLocaleDateString('cs-CZ')}</span>
 					</a></li>

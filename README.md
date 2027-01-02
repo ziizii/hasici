@@ -128,6 +128,10 @@ Přes **Náhled** uvidíte, jak bude zápis vypadat. K úpravám se vrátíte p�
 - Přes **Sdílet** (na podporovaných telefonech) nebo **Kopírovat odkaz** pošlete
   odkaz třeba do WhatsAppu. Kdo k jednotce ještě nemá přístup, musí zadat heslo.
   Odkaz na poznámku sám o sobě nikoho k jednotce nepřihlásí.
+- Odkaz obvykle končí šesti znaky, třeba `/pozn/a3f09c`. Pokud mají dvě poznámky
+  stejný začátek, aplikace jejich odkazy prodlouží. Funguje i původní odkaz se
+  všemi 40 znaky nebo jakýkoli začátek, který právě odpovídá jediné poznámce.
+  Když je zkratka nejednoznačná, klepněte na **Všechny poznámky** a vyberte zápis ze seznamu.
 - Kdokoli s přístupem k jednotce může přes **Upravit** zápis změnit nebo ho přes
   **Smazat** po potvrzení odstranit všem. Po úpravě platí stejný odkaz.
 - Poznámky vyžadují připojení k internetu. Přílohy se do nich nevkládají.

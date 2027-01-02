@@ -153,8 +153,11 @@ direction; older rows are superseded.
 
 ## Unit notes
 
-`/pozn` lists the unit's notes by last edit. `/pozn/<40 random hex characters>`
-is stable across edits. A link contains no unit key. The same Firestore
+`/pozn` lists the unit's notes by last edit. Each ID is 40 random hex characters
+and stays stable across edits. `/pozn/<prefix>` accepts 1–40 hex digits if they
+identify exactly one current note. Generated links start at six characters and
+extend until unique. Short links are resolved against the current collection,
+so use the full ID for a permanent reference. A link contains no unit key. The same Firestore
 `hasSession()` check protects list, get, create, update and delete. Each
 `notes/{id}` stores title, Markdown body and a server timestamp. The reader
 always requests the server version. Transactions check the base revision
